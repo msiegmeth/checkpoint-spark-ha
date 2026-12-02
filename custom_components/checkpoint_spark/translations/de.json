@@ -388,6 +388,11 @@
       "hardware_problem": {
         "name": "Hardware-Problem"
       }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
     }
   },
   "services": {

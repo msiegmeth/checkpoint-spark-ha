@@ -4,6 +4,22 @@ All notable changes are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/), versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.11.0] - 2026-12-02
+
+### New
+- **Firmware update check.** A new *Firmware* update entity shows whether Check Point
+  lists a newer GA firmware for your appliance than the one installed. The gateway's own
+  auto-upgrade is rolled out in stages, so it can lag behind for weeks – now Home Assistant
+  shows the new build under *Settings → Updates* as soon as it is published.
+  The integration reads Check Point's public release article for the installed firmware
+  line (R81.10.X: sk179615, R82.00.X: sk183406) twice a day; the *Release notes* link opens
+  it. Information only – installing stays with the gateway (auto-upgrade or its web UI).
+
+### Update notes
+- No configuration needed. Restart Home Assistant after the update.
+- The check needs internet access from Home Assistant to `support.checkpoint.com`.
+  For other firmware lines no update entity is created.
+
 ## [0.10.1] - 2026-11-04
 
 ### Changed

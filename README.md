@@ -123,6 +123,7 @@ contains (e.g. the hourly report has no IPS or high-risk figures).
 | Memory used | MB | – |
 | eMMC wear (diagnostic) | % | worst chip, upper bound of the reported range |
 | Firmware (diagnostic) | – | current image name; attributes: version, build, model, HW version, automatic firmware upgrade settings (the gateway offers no read-only “update available” flag) |
+| Firmware (update, diagnostic) | – | installed vs. latest GA build from Check Point's public release article (R81.10.X: sk179615, R82.00.X: sk183406), checked twice a day; information only, needs internet access to `support.checkpoint.com` |
 | Internet (binary, connectivity) | – | `name`, `type`, `interface`, `link_status` |
 | Internet connected since (timestamp) | – | same as above |
 | Public IPv4 (diagnostic) | – | – |
