@@ -12,7 +12,7 @@
  *   resolvers: [192.168.1.53]      # optional: own DNS resolvers (marked in host lists)
  *   names: {192.168.1.10: NAS}     # optional: names for IPs without a device tracker
  */
-const VERSION = "0.10.0";
+const VERSION = "0.12.0";
 const DOMAIN = "checkpoint_spark";
 
 const T = {
@@ -192,6 +192,11 @@ function iconHtml(name, kind) {
   if (si) return `<svg class="si" viewBox="0 0 24 24" role="img"><path fill="${brandFill(si[0])}" d="${si[1]}"/></svg>`;
   return `<ha-icon icon="${hit ? hit[1] : ICON_DEFAULT[kind] || "mdi:circle-small"}"></ha-icon>`;
 }
+
+/* Optional hook for other dashboard cards: the same logos and matching rules as this card, without a second copy.
+ * window.checkpointSparkIcons.html(name, kind) -> icon markup (kind: "apps" | "sites" | "categories");
+ * .ready resolves once the brand logos are loaded (before that, html() returns the Material Design fallback). */
+window.checkpointSparkIcons = { html: iconHtml, ready: SI_READY };
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 

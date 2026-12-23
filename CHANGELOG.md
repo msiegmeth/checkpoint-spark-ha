@@ -4,6 +4,19 @@ All notable changes are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/), versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.12.0] - 2026-12-23
+
+### New
+- Other dashboard cards can reuse the brand logos of the card: `window.checkpointSparkIcons.html(name, kind)`
+  returns the same icon as the card shows for an app, site or category (`kind`: `apps`, `sites`, `categories`);
+  `window.checkpointSparkIcons.ready` resolves once the logos are loaded. No second copy of the logos or rules needed.
+
+### Changed
+- The *Detections (30 days)* sensor now keeps only the 40 newest events in its `history`
+  attribute (was 100) and cuts long CVE lists to 3, so the attributes stay below 16 KB.
+  Counters (`last_24h`, `last_7d`, `ips_by_direction`, `daily`) are unchanged; the full
+  history is still stored and available through the log-analysis service.
+
 ## [0.11.0] - 2026-12-02
 
 ### New

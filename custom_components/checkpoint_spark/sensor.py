@@ -570,9 +570,20 @@ class SparkLogSensor(SparkEntity, SensorEntity):
                 return {"last_24h": len(self._a.history_since(now, 1)), "last_7d": len(self._a.history_since(now, 7)),
                         "ips_by_direction": {f"{d}d": self._a.direction_counts(now, d) for d in (1, 7, 30)},
                         "daily": self._a.daily_counts(now, 30),
-                        # newest first, bounded so the state stays small for the frontend
-                        "history": list(reversed(self._a.history_since(now, 30)))[:100]}
+                        # newest first; capped at 40 entries (~13 KB) to stay below the 16 KB attribute limit
+                        "history": [_slim_event(e) for e in list(reversed(self._a.history_since(now, 30)))[:HISTORY_ATTR_MAX]]}
         return {}
+
+
+HISTORY_ATTR_MAX = 40
+
+
+def _slim_event(e: dict) -> dict:
+    """Copy of a stored event with the CVE list cut to 3 (some IPS signatures carry 6+)."""
+    cve = e.get("cve")
+    if cve and cve.count(",") >= 3:
+        e = e | {"cve": ", ".join(cve.split(", ")[:3])}
+    return e
 
 
 # --------------------------------------------------------------- telemetry values --
